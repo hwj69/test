@@ -111,5 +111,6 @@ La référence visuelle et fonctionnelle, ce sont les maquettes (`maquettes/`, e
 | `pseudonymiseur/maquettes/` | Sources des maquettes (format `.dc.html` de Claude Design ; elles s'affichent dans le canevas, pas seules) |
 | `pseudonymiseur/REPRISE.md` | Ce document |
 | `pseudonymiseur/CLAUDE.md` | Consignes pour Claude dans ce dossier |
+| `pseudonymiseur/PARAMETRAGE-PROJET.md` | Paramétrage du projet Claude Code, consignes à coller, premier message |
 
 Branche Git : `ccr-1bce9a94-irz93n` du dépôt `hwj69/test`.
