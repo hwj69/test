@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pseudonymiseur : prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.app{--bg:#FFFFFF;--surface:#F4F7FB;--panel:#FFFFFF;--line:#DCE6F2;--line2:#C5D2E4;--fg:#313C5B;--muted:#56607E;--marine:#2F385B;--on-marine:#FFFFFF;--sauge:#558787;--vert:#C4C910;--clair:#DCE6F2;--ok:#256B47;--ok-bg:#E2F1E8;--warn:#7E5200;--warn-bg:#FBEFD5;--crit:#A12A2A;--crit-bg:#F9E2E2;--code-bg:#EEF2F8;--focus:#558787}
+.app.sombre{--bg:#151A2B;--surface:#1C2238;--panel:#212843;--line:#323C61;--line2:#3E4A75;--fg:#E8ECF5;--muted:#AEB6CC;--marine:#0F1322;--on-marine:#FFFFFF;--sauge:#86B9B9;--vert:#C4C910;--clair:#2A3254;--ok:#9AD9B6;--ok-bg:#1D3A2E;--warn:#F2C978;--warn-bg:#3E321A;--crit:#F4A9A9;--crit-bg:#45222A;--code-bg:#2A3254;--focus:#86B9B9}
+.app button,.app a,.app input,.app textarea{font-family:inherit}
+.app button:focus-visible,.app a:focus-visible,.app input:focus-visible,.app textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app button[disabled]{opacity:.45;cursor:not-allowed}
+a{color:var(--fg)}a:hover{color:var(--sauge)}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: Raleway, Arial, sans-serif; font-size: 15px; line-height: 1.55; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <!-- ============ NAVIGATION LATÉRALE ============ -->
+  <aside aria-label="Navigation" style="{{asideStyle}}">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 4px 4px 16px; border-bottom: 1px solid var(--line)">
+      <div aria-label="Emplacement du logo du cabinet" role="img" style="width: 44px; height: 44px; flex: 0 0 44px; border: 1.5px dashed var(--line2); border-radius: 8px; display: grid; place-items: center; font-size: 10px; color: var(--muted); text-align: center; line-height: 1.1">Logo</div>
+      <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}">
+        <div style="min-width: 0">
+          <div style="font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-weight: 700; font-size: 16px; color: var(--fg)">Pseudonymiseur</div>
+          <div style="font-size: 12px; color: var(--muted)">Talenz Ares Consulting</div>
+        </div>
+      </sc-if>
+    </div>
+
+    <nav style="display: flex; flex-direction: column; gap: 18px; flex-grow: 1">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}">
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 10px 2px">{{g.label}}</div>
+          </sc-if>
+          <sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+            <button type="button" onClick="{{it.go}}" aria-current="{{it.current}}" title="{{it.label}}" style="{{it.style}}">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.icon}}"></path></svg>
+              <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}"><span>{{it.label}}</span></sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+      <a href="Parametres.dc.html" title="Paramètres" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: 6px; text-decoration: none; color: var(--fg); font-weight: 500">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
+        <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}"><span>Paramètres</span></sc-if>
+      </a>
+    </nav>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px">
+      <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--muted); padding: 0 6px">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex: 0 0 16px; margin-top: 2px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+          <span>Vos fichiers ne sont jamais conservés. Seuls vos réglages restent sur ce poste.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{resetAsk}}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="Confirmer l'effacement" style="background: var(--crit-bg); color: var(--crit); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <strong>Tout effacer ?</strong>
+          <span>Le fichier, les résultats et la table seront retirés de cette page. Vos réglages sont conservés.</span>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <button type="button" onClick="{{doReset}}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--crit); color: var(--bg); font-weight: 700; cursor: pointer">Effacer</button>
+            <button type="button" onClick="{{cancelReset}}" style="min-height: 36px; padding: 0 12px; border: 1px solid var(--crit); border-radius: 6px; background: transparent; color: var(--crit); font-weight: 600; cursor: pointer">Annuler</button>
+          </div>
+        </div>
+      </sc-if>
+      <button type="button" onClick="{{askReset}}" title="Tout effacer et repartir de zéro" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; font-weight: 500; text-align: left">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"></path></svg>
+        <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}"><span>Tout effacer et repartir de zéro</span></sc-if>
+      </button>
+      <button type="button" onClick="{{toggleRail}}" aria-label="{{railLabel}}" title="{{railLabel}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; text-align: left">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="{{railIcon}}"></path></svg>
+        <sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}"><span>Réduire le menu</span></sc-if>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ CONTENU ============ -->
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 32px; border-bottom: 1px solid var(--line); background: var(--panel)">
+      <div style="flex: 1 1 280px; min-width: 0">
+        <h1 style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 24px; line-height: 1.2; color: var(--fg)">{{title}}</h1>
+        <div style="font-size: 13px; color: var(--muted)">{{fileLine}}</div>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--clair); color: var(--fg)">Pseudonymisation</span>
+      <div role="radiogroup" aria-label="Thème d'affichage" style="display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line2); border-radius: 999px; background: var(--panel)">
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{t.checked}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </header>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 7px 32px; font-size: 13px; color: var(--fg); background: var(--surface); border-bottom: 2px solid var(--vert)">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <span><strong>Traitement local :</strong> aucun fichier ne quitte votre poste.</span>
+    </div>
+
+    <sc-if value="{{showStepper}}" hint-placeholder-val="{{ true }}">
+      <ol aria-label="Étapes" style="list-style: none; margin: 0; padding: 18px 32px 0; display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <li aria-current="{{s.current}}" style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: {{s.color}}">
+            <span style="{{s.dot}}">{{s.mark}}</span>{{s.label}}
+          </li>
+        </sc-for>
+      </ol>
+    </sc-if>
+
+    <div style="padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; width: 100%; box-sizing: border-box">
+
+      <!-- ===== 01 ACCUEIL ===== -->
+      <sc-if value="{{isAccueil}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 24px">
+          <section aria-labelledby="dz-t" style="border: 2px dashed var(--line2); border-radius: 12px; background: var(--surface); padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+            <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--sauge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+            <h2 id="dz-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 22px">Déposez le fichier à pseudonymiser</h2>
+            <p style="margin: 0; color: var(--muted); max-width: 52ch">Glissez-le ici, ou choisissez-le sur votre poste. Il est lu par votre navigateur et n'est envoyé nulle part.</p>
+            <button type="button" onClick="{{startFile}}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg>
+              Choisir un fichier
+            </button>
+            <div style="font-size: 13px; color: var(--muted)">Exemple du prototype : Paie_Demo_2025.xlsx (données fictives)</div>
+            <ul aria-label="Formats acceptés" style="list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px">
+              <sc-for list="{{formats}}" as="f" hint-placeholder-count="6">
+                <li style="font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line)">{{f}}</li>
+              </sc-for>
+            </ul>
+          </section>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); display: flex; flex-direction: column; gap: 6px">
+              <div style="font-weight: 700">1. Déposer</div><div style="color: var(--muted); font-size: 14px">Le fichier est lu sur votre poste.</div>
+            </div>
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); display: flex; flex-direction: column; gap: 6px">
+              <div style="font-weight: 700">2. Vérifier</div><div style="color: var(--muted); font-size: 14px">Chaque information remplacée reçoit un code. Vous relisez tout.</div>
+            </div>
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); display: flex; flex-direction: column; gap: 6px">
+              <div style="font-weight: 700">3. Exporter</div><div style="color: var(--muted); font-size: 14px">Le fichier à envoyer, et la table de correspondance à garder.</div>
+            </div>
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--panel); display: flex; flex-direction: column; gap: 6px">
+              <div style="font-weight: 700">4. Ré-identifier</div><div style="color: var(--muted); font-size: 14px">Au retour, les codes redeviennent les vrais noms.</div>
+              <button type="button" onClick="{{goReid}}" style="align-self: flex-start; margin-top: 4px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Ré-identifier une analyse</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== 02 AVERTISSEMENT ===== -->
+      <sc-if value="{{isAvert}}" hint-placeholder-val="{{ false }}">
+        <section role="dialog" aria-modal="true" aria-labelledby="av-t" style="max-width: 640px; margin: 24px auto; border: 1px solid var(--line); border-top: 4px solid var(--sauge); border-radius: 10px; background: var(--panel); padding: 28px; display: flex; flex-direction: column; gap: 16px">
+          <h2 id="av-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 22px">Avant de commencer</h2>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
+            <li><strong>La détection n'est pas exhaustive.</strong> Une information écrite autrement, indirecte ou inattendue peut rester visible.</li>
+            <li><strong>Vous relisez le résultat avant tout envoi.</strong> L'outil vous montre chaque passage remplacé.</li>
+            <li><strong>Vous restez responsable</strong> de ce que vous transmettez (RGPD, secret professionnel, charte IA du cabinet).</li>
+            <li>Le fichier produit reste une donnée personnelle : il ne part que vers un outil approuvé par la charte IA.</li>
+          </ul>
+          <label for="av-ok" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 8px; background: var(--surface); cursor: pointer">
+            <input id="av-ok" type="checkbox" checked="{{accepted}}" onChange="{{toggleAccept}}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--sauge)">
+            <span>J'ai compris : je relirai le fichier et je reste responsable de son envoi.</span>
+          </label>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end">
+            <button type="button" onClick="{{goAccueil}}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Annuler</button>
+            <button type="button" disabled="{{notAccepted}}" onClick="{{startAnalyse}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Continuer</button>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- ===== 03 ANALYSE ===== -->
+      <sc-if value="{{isAnalyse}}" hint-placeholder-val="{{ false }}">
+        <section aria-labelledby="an-t" aria-live="polite" style="max-width: 640px; width: 100%; margin: 24px auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 28px; display: flex; flex-direction: column; gap: 18px">
+          <h2 id="an-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 22px">Analyse de Paie_Demo_2025.xlsx</h2>
+          <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+            <sc-for list="{{anSteps}}" as="a" hint-placeholder-count="4">
+              <li style="display: flex; gap: 12px; align-items: flex-start">
+                <span aria-hidden="true" style="{{a.dot}}">{{a.mark}}</span>
+                <div style="display: flex; flex-direction: column">
+                  <span style="font-weight: 600">{{a.label}}</span>
+                  <span style="font-size: 13px; color: var(--muted)">{{a.detail}}</span>
+                </div>
+              </li>
+            </sc-for>
+          </ol>
+          <div aria-hidden="true" style="height: 6px; border-radius: 3px; background: var(--line); overflow: hidden"><div style="{{barStyle}}"></div></div>
+          <div style="font-size: 13px; color: var(--muted)">Étape {{anStepNum}} sur 4 · Les images et les PDF scannés peuvent demander plus d'une minute. Vous pouvez laisser l'onglet ouvert en arrière-plan.</div>
+          <sc-if value="{{anDone}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{goVerif}}" style="align-self: flex-end; min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Voir ce qui est masqué</button>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <!-- ===== 04 + 05 VÉRIFICATION ===== -->
+      <sc-if value="{{isVerif}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+          <section aria-labelledby="ve-t" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px">
+              <h2 id="ve-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 22px">Vérifiez ce qui est masqué</h2>
+              <span style="color: var(--muted); font-size: 14px">{{maskedCount}} informations masquées · {{visibleCount}} laissées visibles</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+              <label for="ve-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher une information</label>
+              <input id="ve-q" type="search" placeholder="Rechercher (nom, code…)" value="{{q}}" onChange="{{onQ}}" style="flex: 1 1 220px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel); color: var(--fg); font-size: 15px">
+              <div role="group" aria-label="Filtrer par catégorie" style="display: flex; flex-wrap: wrap; gap: 6px">
+                <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+                  <button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <h3 style="margin: 4px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted)">{{c.label}} · {{c.count}}</h3>
+                <sc-for list="{{c.items}}" as="it" hint-placeholder-count="2">
+                  <div style="{{it.cardStyle}}">
+                    <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                      <div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center">
+                        <span style="font-weight: 600; overflow-wrap: anywhere">{{it.orig}}</span>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        <code style="{{it.codeStyle}}">{{it.code}}</code>
+                      </div>
+                      <div style="font-size: 13px; color: var(--muted)">{{it.kind}} · {{it.n}} occurrence(s) · {{it.status}}</div>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                      <button type="button" aria-label="Changer le code de {{it.orig}}" title="Changer le code" style="min-width: 44px; min-height: 44px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; display: grid; place-items: center">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>
+                      </button>
+                      <button type="button" onClick="{{it.toggle}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">{{it.toggleLabel}}</button>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </section>
+
+          <aside aria-labelledby="sg-t" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 20px">
+            <h2 id="sg-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">À masquer aussi ?</h2>
+            <p style="margin: 0; font-size: 14px; color: var(--muted)">Repéré avec un doute. Rien n'est masqué sans votre clic.</p>
+            <sc-for list="{{suggs}}" as="s" hint-placeholder-count="3">
+              <div style="background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+                  <span style="font-weight: 600">{{s.orig}}</span>
+                  <span style="font-size: 12px; color: var(--muted)">{{s.kind}} · ×{{s.n}}</span>
+                </div>
+                <div style="font-size: 13px; color: var(--muted)">{{s.why}}</div>
+                <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ok)">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"></path></svg>
+                    Masqué partout → {{s.code}}
+                  </div>
+                </sc-if>
+                <sc-if value="{{s.todo}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" onClick="{{s.pick}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Masquer partout</button>
+                </sc-if>
+              </div>
+            </sc-for>
+            <div style="border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px">
+              <label for="sg-add" style="font-weight: 600; font-size: 14px">Une information manque ?</label>
+              <textarea id="sg-add" rows="2" placeholder="Saisissez-la telle qu'elle apparaît, une par ligne" style="padding: 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel); color: var(--fg); font-size: 14px; resize: vertical"></textarea>
+              <button type="button" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 6px; background: var(--panel); color: var(--fg); font-weight: 600; cursor: pointer">Masquer partout</button>
+            </div>
+          </aside>
+          <div style="flex: 1 1 100%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px">
+            <a href="Relecture.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Ouvrir la relecture avant / après</a>
+            <button type="button" onClick="{{goOnglets}}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Continuer vers les contrôles</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== 07 ALERTE ONGLETS MASQUÉS ===== -->
+      <sc-if value="{{isOnglets}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <h2 style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 22px">Contrôles avant export</h2>
+
+          <section role="alert" aria-labelledby="hs-t" style="border: 2px solid var(--crit); border-radius: 10px; background: var(--panel); overflow: hidden">
+            <div style="display: flex; gap: 12px; align-items: center; padding: 14px 18px; background: var(--crit-bg); color: var(--crit)">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">Bloquant</span>
+                <h3 id="hs-t" style="margin: 0; font-size: 17px">2 onglets masqués contiennent des données</h3>
+              </div>
+            </div>
+            <div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+              <p style="margin: 0">Un onglet masqué ne se voit pas dans Excel mais part avec le fichier. Décidez pour chacun avant d'exporter.</p>
+              <sc-for list="{{sheets}}" as="sh" hint-placeholder-count="2">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px">
+                  <div style="flex: 1 1 240px; min-width: 0">
+                    <div style="font-weight: 700">« {{sh.name}} » <span style="font-weight: 500; color: var(--muted)">· {{sh.kind}}</span></div>
+                    <div style="font-size: 13px; color: var(--muted)">{{sh.detail}}</div>
+                  </div>
+                  <div role="radiogroup" aria-label="Décision pour {{sh.name}}" style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <button type="button" role="radio" aria-checked="{{sh.isTreat}}" onClick="{{sh.treat}}" style="{{sh.treatStyle}}">Traiter aussi</button>
+                    <button type="button" role="radio" aria-checked="{{sh.isExcl}}" onClick="{{sh.excl}}" style="{{sh.exclStyle}}">Exclure du fichier</button>
+                  </div>
+                  <span style="flex: 1 1 100%; font-size: 13px; font-weight: 600; color: {{sh.stateColor}}">{{sh.stateText}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section aria-labelledby="sn-t" style="border: 1px solid var(--warn); border-radius: 10px; background: var(--panel); overflow: hidden">
+            <div style="display: flex; gap: 12px; align-items: center; padding: 12px 18px; background: var(--warn-bg); color: var(--warn)">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">À vérifier</span>
+                <h3 id="sn-t" style="margin: 0; font-size: 16px">Un nom d'onglet contient un nom de personne</h3>
+              </div>
+            </div>
+            <div style="padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center">
+              <div style="flex: 1 1 260px">L'onglet <strong>« Salariés Exemple »</strong> sera visible tel quel par le destinataire.</div>
+              <sc-if value="{{renamePending}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                  <button type="button" onClick="{{doRename}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Renommer en « Onglet 1 »</button>
+                  <button type="button" onClick="{{keepName}}" style="min-height: 40px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Garder le nom</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{renameDone}}" hint-placeholder-val="{{ false }}">
+                <span style="font-size: 13px; font-weight: 600; color: var(--ok)">{{renameText}}</span>
+              </sc-if>
+            </div>
+          </section>
+
+          <section aria-label="Autres contrôles" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; gap: 10px; align-items: flex-start; background: var(--panel)">
+              <span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--ok-bg); color: var(--ok)">OK</span>
+              <span style="font-size: 14px">Nombres, dates et formules inchangés</span>
+            </div>
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; gap: 10px; align-items: flex-start; background: var(--panel)">
+              <span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--ok-bg); color: var(--ok)">OK</span>
+              <span style="font-size: 14px">Auteur et propriétés du fichier effacés</span>
+            </div>
+            <div style="border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; gap: 10px; align-items: flex-start; background: var(--panel)">
+              <span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--ok-bg); color: var(--ok)">OK</span>
+              <span style="font-size: 14px">Commentaires de cellules traités</span>
+            </div>
+          </section>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px">
+            <span style="font-size: 14px; font-weight: 600; color: {{blockColor}}">{{blockText}}</span>
+            <button type="button" disabled="{{exportBlocked}}" onClick="{{goExport}}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Passer à l'export</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== 08 EXPORT ===== -->
+      <sc-if value="{{isExport}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <section aria-labelledby="rr-t" style="border: 1px solid var(--warn); border-radius: 10px; background: var(--panel); padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center">
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--warn)">Risque résiduel : modéré</span>
+              <h3 id="rr-t" style="margin: 0; font-size: 16px">Ce qui reste visible peut permettre de retrouver quelqu'un</h3>
+              <div role="meter" aria-label="Risque résiduel" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" aria-valuetext="Modéré" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 320px">
+                <div style="height: 8px; border-radius: 4px; background: var(--warn)"></div>
+                <div style="height: 8px; border-radius: 4px; background: var(--warn)"></div>
+                <div style="height: 8px; border-radius: 4px; background: var(--line)"></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; max-width: 320px; font-size: 12px; color: var(--muted)"><span>Faible</span><span>Modéré</span><span>Élevé</span></div>
+            </div>
+            <ul style="flex: 1 1 320px; margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px">
+              <li>3 dates d'entrée dans l'entreprise</li>
+              <li>1 montant atypique : salaire de 12 480,00 €</li>
+              <li>{{residualPlace}}</li>
+            </ul>
+            <button type="button" onClick="{{goVerif}}" style="min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 6px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Revoir ces éléments</button>
+          </section>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start">
+            <section aria-labelledby="ex1-t" style="border: 1px solid var(--line); border-top: 4px solid var(--sauge); border-radius: 10px; background: var(--panel); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted)">1 · À envoyer</span>
+              <h3 id="ex1-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Le fichier pseudonymisé</h3>
+              <p style="margin: 0; font-size: 14px; color: var(--muted)">Même format que l'original, sans les vraies informations. À transmettre uniquement vers un outil approuvé par la charte IA.</p>
+              <div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 8px; background: var(--surface)">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path></svg>
+                <div style="min-width: 0"><div style="font-weight: 600; overflow-wrap: anywhere">Paie_Demo_2025_pseudonymise.xlsx</div><div style="font-size: 12px; color: var(--muted)">2 onglets traités · 1 exclu · 46 Ko</div></div>
+              </div>
+              <sc-if value="{{fileDone}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ok)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"></path></svg>Téléchargé</div>
+              </sc-if>
+              <button type="button" onClick="{{askFile}}" style="min-height: 48px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Télécharger le fichier à envoyer</button>
+            </section>
+
+            <section aria-labelledby="ex2-t" style="border: 2px solid var(--marine); border-radius: 10px; background: var(--panel); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--crit)">2 · À garder chez vous, ne jamais envoyer</span>
+              <h3 id="ex2-t" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">La table de correspondance</h3>
+              <p style="margin: 0; font-size: 14px; color: var(--muted)">Elle seule permet de remettre les vrais noms dans l'analyse reçue. Si vous la perdez, le retour est impossible.</p>
+              <label for="ex-prot" style="display: flex; gap: 10px; align-items: center; cursor: pointer">
+                <input id="ex-prot" type="checkbox" checked="{{protect}}" onChange="{{toggleProtect}}" style="width: 20px; height: 20px; margin: 0; accent-color: var(--sauge)">
+                <span style="font-weight: 600">Protéger la table par un mot de passe (recommandé)</span>
+              </label>
+              <sc-if value="{{showDefaultPw}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px; border-radius: 8px; background: var(--surface)">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M16 7l3 3"></path></svg>
+                  <span style="flex: 1 1 220px; font-size: 14px">Votre <strong>mot de passe par défaut</strong> sera utilisé (défini dans Paramètres).</span>
+                  <button type="button" onClick="{{useOtherPw}}" style="min-height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 6px; background: var(--panel); color: var(--fg); font-weight: 600; cursor: pointer">Utiliser un autre mot de passe</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{showPwFields}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-direction: column; gap: 10px">
+                  <button type="button" onClick="{{useDefaultPw}}" style="align-self: flex-start; min-height: 36px; padding: 0 4px; border: 0; background: transparent; color: var(--fg); text-decoration: underline; cursor: pointer">Revenir au mot de passe par défaut</button>
+                  <div style="display: flex; flex-direction: column; gap: 4px">
+                    <label for="ex-pw1" style="font-size: 14px; font-weight: 600">Mot de passe</label>
+                    <input id="ex-pw1" type="password" autocomplete="new-password" value="{{pw}}" onChange="{{onPw}}" aria-describedby="ex-pw-help" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel); color: var(--fg); font-size: 15px">
+                    <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 4px">
+                      <sc-for list="{{bars}}" as="b" hint-placeholder-count="4"><div style="{{b.style}}"></div></sc-for>
+                    </div>
+                    <div id="ex-pw-help" style="font-size: 13px; color: var(--muted)">Robustesse : <strong style="color: var(--fg)">{{strength}}</strong> · 8 caractères minimum</div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 4px">
+                    <label for="ex-pw2" style="font-size: 14px; font-weight: 600">Confirmation</label>
+                    <input id="ex-pw2" type="password" autocomplete="new-password" value="{{pw2}}" onChange="{{onPw2}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel); color: var(--fg); font-size: 15px">
+                    <sc-if value="{{pwMismatch}}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; font-weight: 600; color: var(--crit)">Les deux mots de passe ne sont pas identiques.</div></sc-if>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted)">Chiffrement AES-256 sur votre poste. Un mot de passe perdu ne peut pas être récupéré.</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{noProtect}}" hint-placeholder-val="{{ false }}">
+                <div role="alert" style="font-size: 13px; padding: 10px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-weight: 600">Sans mot de passe, la table contient toutes les données d'origine en clair. Rangez-la comme le fichier source.</div>
+              </sc-if>
+              <sc-if value="{{tableDone}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ok)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"></path></svg>Téléchargée</div>
+              </sc-if>
+              <button type="button" disabled="{{tableBlocked}}" onClick="{{askTable}}" style="min-height: 48px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">{{tableBtn}}</button>
+            </section>
+          </div>
+
+          <sc-if value="{{confirming}}" hint-placeholder-val="{{ false }}">
+            <section role="dialog" aria-labelledby="cf-t" style="border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+              <div style="flex: 1 1 300px">
+                <h3 id="cf-t" style="margin: 0 0 2px; font-size: 16px">Confirmer le téléchargement</h3>
+                <div style="font-size: 14px; color: var(--muted)">{{confirmName}} sera enregistré sur votre poste.</div>
+              </div>
+              <div style="display: flex; gap: 8px">
+                <button type="button" onClick="{{confirmYes}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Télécharger</button>
+                <button type="button" onClick="{{confirmNo}}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Annuler</button>
+              </div>
+            </section>
+          </sc-if>
+
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px">
+            <span style="font-size: 14px; color: var(--muted); max-width: 60ch">Avant d'envoyer : relisez le fichier. La détection n'est pas exhaustive et vous restez responsable de ce que vous transmettez.</span>
+            <button type="button" onClick="{{goReid}}" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Plus tard : ré-identifier une analyse</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== 09 RÉ-IDENTIFICATION ===== -->
+      <sc-if value="{{isReid}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; color: var(--muted); max-width: 70ch">Vous avez reçu une analyse rédigée sur le fichier pseudonymisé ? Ses codes redeviennent les vrais noms, sur votre poste uniquement.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start">
+            <section aria-labelledby="r1-t" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: flex; flex-direction: column; gap: 10px">
+              <span style="{{r1Badge}}">1</span>
+              <h3 id="r1-t" style="margin: 0; font-size: 17px">Votre table de correspondance</h3>
+              <sc-if value="{{noTable}}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{pickTable}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Choisir la table</button>
+                <div style="font-size: 13px; color: var(--muted)">Excel (.xlsx), version protégée (.json) ou .csv</div>
+              </sc-if>
+              <sc-if value="{{hasTable}}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 14px; font-weight: 600; overflow-wrap: anywhere">Paie_Demo_2025_TABLE_PROTEGEE.json</div>
+                <sc-if value="{{locked}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-direction: column; gap: 6px">
+                    <label for="r-pw" style="font-size: 14px; font-weight: 600">Mot de passe de la table</label>
+                    <input id="r-pw" type="password" autocomplete="current-password" value="{{rpw}}" onChange="{{onRpw}}" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--panel); color: var(--fg); font-size: 15px">
+                    <sc-if value="{{rErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; font-weight: 600; color: var(--crit)">Mot de passe incorrect ou table endommagée. Réessayez.</div></sc-if>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                      <button type="button" onClick="{{unlock}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Ouvrir la table</button>
+                      <button type="button" onClick="{{unlockDefault}}" style="min-height: 44px; padding: 0 14px; border: 1px solid var(--line2); border-radius: 8px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Utiliser mon mot de passe par défaut</button>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ok)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"></path></svg>Table ouverte · 13 codes connus</div>
+                </sc-if>
+              </sc-if>
+            </section>
+            <section aria-labelledby="r2-t" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: flex; flex-direction: column; gap: 10px">
+              <span style="{{r2Badge}}">2</span>
+              <h3 id="r2-t" style="margin: 0; font-size: 17px">L'analyse reçue</h3>
+              <button type="button" disabled="{{notUnlocked}}" onClick="{{pasteText}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: transparent; color: var(--fg); font-weight: 600; cursor: pointer">Choisir un fichier</button>
+              <button type="button" disabled="{{notUnlocked}}" onClick="{{pasteText}}" style="align-self: flex-start; min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: var(--fg); text-decoration: underline; cursor: pointer">ou coller le texte de l'analyse</button>
+              <div style="font-size: 13px; color: var(--muted)">Word, Excel, PowerPoint, PDF ou texte</div>
+            </section>
+            <section aria-labelledby="r3-t" style="border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px; display: flex; flex-direction: column; gap: 10px">
+              <span style="{{r3Badge}}">3</span>
+              <h3 id="r3-t" style="margin: 0; font-size: 17px">L'analyse avec les vrais noms</h3>
+              <sc-if value="{{noResult}}" hint-placeholder-val="{{ true }}"><div style="font-size: 14px; color: var(--muted)">Le résultat apparaît ici dès que la table et l'analyse sont choisies.</div></sc-if>
+              <sc-if value="{{hasResult}}" hint-placeholder-val="{{ false }}">
+                <div style="font-size: 14px; font-weight: 600">6 codes remplacés par les vrais noms.</div>
+                <sc-if value="{{dlReidDone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; font-weight: 600; color: var(--ok)">Téléchargé après confirmation.</div></sc-if>
+                <button type="button" onClick="{{dlReid}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--marine); color: var(--on-marine); font-weight: 700; cursor: pointer">Télécharger synthese_IA_reidentifiee.docx</button>
+              </sc-if>
+            </section>
+          </div>
+          <sc-if value="{{hasResult}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: var(--warn-bg); color: var(--warn)">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex: 0 0 18px; margin-top: 2px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+                <span style="font-size: 14px"><strong>1 code n'est pas dans cette table : [NOM_0099].</strong> Il vient peut-être d'un autre fichier : choisissez la table de ce fichier, ou vérifiez l'analyse.</span>
+              </div>
+              <div style="overflow-x: auto; border: 1px solid var(--line); border-radius: 8px">
+                <table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px">
+                  <thead><tr>
+                    <th scope="col" style="text-align: left; padding: 10px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid var(--sauge); width: 50%">Avant</th>
+                    <th scope="col" style="text-align: left; padding: 10px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid var(--sauge)">Avec les vrais noms</th>
+                  </tr></thead>
+                  <tbody>
+                    <sc-for list="{{reidRows}}" as="r" hint-placeholder-count="3">
+                      <tr style="{{r.style}}"><td style="padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top">{{r.a}}</td><td style="padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top">{{r.b}}</td></tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["systeme","clair","sombre"],"default":"systeme","section":"Thème"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let saved = null;
+    try { saved = window.localStorage.getItem('pseudo-theme'); } catch (e) { saved = null; }
+    this.state = Object.assign(this.initial(), { theme: saved || props.theme || 'systeme' });
+    this.timer = null;
+  }
+  setTheme(t) {
+    this.setState({ theme: t });
+    try { window.localStorage.setItem('pseudo-theme', t); } catch (e) {}
+  }
+  initial() {
+    return { useDefault: true, screen: 'accueil', collapsed: false, accepted: false, an: 0, hidden: { a: null, b: null }, rename: null,
+      visible: {}, sugg: {}, filter: 'tout', q: '', protect: true, pw: '', pw2: '', confirm: null, fileDone: false,
+      tableDone: false, resetAsk: false, table: false, unlocked: false, rpw: '', rErr: false, result: false, dlReid: false };
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  go(screen) {
+    if (this.timer && screen !== 'analyse') { clearInterval(this.timer); this.timer = null; }
+    this.setState({ screen, resetAsk: false, confirm: null });
+  }
+  startAnalyse() {
+    this.setState({ screen: 'analyse', an: 0 });
+    if (this.timer) clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      if (this.state.an >= 4) { clearInterval(this.timer); this.timer = null; return; }
+      this.setState({ an: this.state.an + 1 });
+    }, 1100);
+  }
+  renderVals() {
+    const s = this.state;
+    let sysDark = false;
+    try { sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+    const theme = s.theme || 'systeme';
+    const dark = theme === 'sombre' || (theme === 'systeme' && sysDark);
+    const themes = [['clair', 'Clair'], ['sombre', 'Sombre'], ['systeme', 'Système']].map(([k, label]) => ({ label,
+      checked: theme === k ? 'true' : 'false', pick: () => this.setTheme(k),
+      style: 'min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; ' +
+        (theme === k ? 'background: var(--marine); color: var(--on-marine);' : 'background: transparent; color: var(--fg);') }));
+    const ic = {
+      dash: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+      files: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5',
+      table: 'M3 5h18v14H3zM3 10h18M9 10v9',
+      shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+      undo: 'M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3'
+    };
+    const navBase = 'display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 15px; text-align: left; width: 100%;';
+    const mk = (label, icon, target) => {
+      const active = s.screen === target || (target === 'accueil' && label === 'Tableau de bord' && (s.screen === 'avert' || s.screen === 'analyse'));
+      const isActive = label === 'Fichiers' ? false : active;
+      return { label, icon, current: isActive ? 'page' : 'false', go: () => this.go(target),
+        style: navBase + (isActive ? ' background: var(--clair); color: var(--fg); font-weight: 700; box-shadow: inset 3px 0 0 var(--sauge);' : ' background: transparent; color: var(--fg);') };
+    };
+    const groups = [
+      { label: 'Traitement', items: [mk('Tableau de bord', ic.dash, 'accueil'), mk('Fichiers', ic.files, 'accueil'), mk('Table de correspondance', ic.table, 'verif')] },
+      { label: 'Contrôle', items: [mk('Vérifications', ic.shield, 'onglets')] },
+      { label: 'Retour', items: [mk('Ré-identifier', ic.undo, 'reid')] }
+    ];
+
+    const titles = { accueil: 'Tableau de bord', avert: 'Tableau de bord', analyse: 'Analyse en cours', verif: 'Table de correspondance', onglets: 'Vérifications', export: 'Exporter', reid: 'Ré-identifier' };
+    const hasFile = !['accueil', 'avert', 'reid'].includes(s.screen);
+    const flow = ['verif', 'onglets', 'export'];
+    const stepIdx = { analyse: 0, verif: 1, onglets: 2, export: 3 }[s.screen];
+    const steps = ['Déposer', 'Vérifier', 'Contrôler', 'Exporter'].map((label, i) => {
+      const done = i < stepIdx, cur = i === stepIdx;
+      return { label, current: cur ? 'step' : 'false', mark: done ? '✓' : String(i + 1), color: cur ? 'var(--fg)' : 'var(--muted)',
+        dot: 'display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 700; ' +
+          (cur ? 'background: var(--marine); color: var(--on-marine);' : done ? 'background: var(--sauge); color: #FFFFFF;' : 'background: transparent; color: var(--muted); border: 1.5px solid var(--line2);') };
+    });
+
+    const anLabels = [
+      ['Lecture du fichier', '3 onglets, 412 cellules'],
+      ['Lecture du texte des images', 'Aucune image dans ce fichier'],
+      ['Détection des informations personnelles', 'Noms, coordonnées, identifiants'],
+      ['Contrôles du fichier', 'Onglets masqués, propriétés, formules']
+    ];
+    const anSteps = anLabels.map((l, i) => {
+      const done = i < s.an, cur = i === s.an;
+      return { label: l[0], detail: done ? l[1] : cur ? 'En cours…' : 'En attente', mark: done ? '✓' : cur ? '…' : '',
+        dot: 'flex: 0 0 26px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; font-weight: 700; ' +
+          (done ? 'background: var(--sauge); color: #FFFFFF;' : cur ? 'background: var(--marine); color: var(--on-marine);' : 'border: 1.5px solid var(--line2); color: var(--muted);') };
+    });
+
+    const data = [
+      ['pers', 'Personnes', 'Jean Exemple', '[NOM_0001]', 'Personne', 6],
+      ['pers', 'Personnes', 'Claire Fictive', '[NOM_0002]', 'Personne', 3],
+      ['pers', 'Personnes', 'Paul Témoin', '[NOM_0003]', 'Personne', 1],
+      ['ent', 'Entreprises', 'SARL Démo', '[ENT_0001]', 'Entreprise', 4],
+      ['coord', 'Coordonnées', 'jean.exemple@exemple.fr', '[EMAIL_0001]', 'E-mail', 2],
+      ['coord', 'Coordonnées', '06 00 00 00 01', '[TEL_0001]', 'Téléphone', 1],
+      ['coord', 'Coordonnées', '1 rue de l’Exemple', '[ADR_0001]', 'Adresse', 1],
+      ['id', 'Identifiants', 'FR76 0000 0000 0000 0000 0000 000', '[IBAN_0001]', 'IBAN', 2],
+      ['id', 'Identifiants', '1 90 01 99 999 999 07', '[NIR_0001]', 'N° de sécurité sociale', 1],
+      ['id', 'Identifiants', '000 000 000 00000', '[SIRET_0001]', 'SIRET', 1],
+      ['id', 'Identifiants', 'AA-000-AA', '[IMMAT_0001]', 'Immatriculation', 1],
+      ['id', 'Identifiants', '01/01/1990', '[DATE_0001]', 'Date de naissance', 1]
+    ];
+    const q = (s.q || '').toLowerCase();
+    const fdefs = [['tout', 'Tout'], ['pers', 'Personnes'], ['ent', 'Entreprises'], ['coord', 'Coordonnées'], ['id', 'Identifiants']];
+    const filters = fdefs.map(([k, label]) => ({ label, pressed: s.filter === k ? 'true' : 'false', pick: () => this.setState({ filter: k }),
+      style: 'min-height: 40px; padding: 0 14px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; ' +
+        (s.filter === k ? 'background: var(--marine); color: var(--on-marine); border: 1px solid var(--marine);' : 'background: var(--panel); color: var(--fg); border: 1px solid var(--line2);') }));
+    const catOrder = ['pers', 'ent', 'coord', 'id'];
+    const cats = catOrder.filter(k => s.filter === 'tout' || s.filter === k).map(k => {
+      const rows = data.filter(d => d[0] === k && (!q || d[2].toLowerCase().includes(q) || d[3].toLowerCase().includes(q)));
+      const items = rows.map(d => {
+        const vis = !!s.visible[d[3]];
+        return { orig: d[2], code: d[3], kind: d[4], n: d[5], status: vis ? 'laissé visible' : 'masqué',
+          toggleLabel: vis ? 'Masquer de nouveau' : 'Laisser visible',
+          toggle: () => this.setState({ visible: Object.assign({}, s.visible, { [d[3]]: !vis }) }),
+          cardStyle: 'display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 14px; border-radius: 8px; background: var(--panel); ' + (vis ? 'border: 1px dashed var(--warn);' : 'border: 1px solid var(--line);'),
+          codeStyle: 'font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 4px; ' + (vis ? 'background: var(--warn-bg); color: var(--warn); text-decoration: line-through;' : 'background: var(--code-bg); color: var(--fg);') };
+      });
+      return { label: rows.length ? rows[0][1] : '', count: items.length, items };
+    }).filter(c => c.items.length);
+    const visibleCount = Object.values(s.visible).filter(Boolean).length;
+
+    const sdefs = [
+      ['ville', 'Villeneuve-sur-Démo', 'Lieu', 3, 'Ville, avec un code postal à proximité.', '[LIEU_0001]'],
+      ['cp', '99000', 'Code postal', 2, 'Associé à une ville, il aide à retrouver une personne.', '[CP_0001]'],
+      ['nir', '2 99 12 99 999 999 00', 'N° de sécurité sociale ?', 1, 'Format reconnu, mais la clé de contrôle est fausse : numéro mal saisi ?', '[NIR_0002]']
+    ];
+    const suggs = sdefs.map(d => ({ orig: d[1], kind: d[2], n: d[3], why: d[4], code: d[5], done: !!s.sugg[d[0]], todo: !s.sugg[d[0]],
+      pick: () => this.setState({ sugg: Object.assign({}, s.sugg, { [d[0]]: true }) }) }));
+
+    const radio = (on) => 'min-height: 40px; padding: 0 14px; border-radius: 6px; font-weight: 600; cursor: pointer; ' +
+      (on ? 'background: var(--marine); color: var(--on-marine); border: 1px solid var(--marine);' : 'background: transparent; color: var(--fg); border: 1px solid var(--line2);');
+    const sheetDefs = [['a', 'Archives 2019', 'onglet masqué', '214 cellules, dont 18 noms et 9 IBAN'], ['b', 'Ancien barème', 'onglet très masqué (invisible même via Excel)', '36 cellules, dont 4 noms']];
+    const sheets = sheetDefs.map(([k, name, kind, detail]) => {
+      const v = s.hidden[k];
+      return { name, kind, detail, isTreat: v === 'treat' ? 'true' : 'false', isExcl: v === 'excl' ? 'true' : 'false',
+        treat: () => this.setState({ hidden: Object.assign({}, s.hidden, { [k]: 'treat' }) }),
+        excl: () => this.setState({ hidden: Object.assign({}, s.hidden, { [k]: 'excl' }) }),
+        treatStyle: radio(v === 'treat'), exclStyle: radio(v === 'excl'),
+        stateText: v === 'treat' ? '✓ Sera pseudonymisé comme les autres onglets' : v === 'excl' ? '✓ Sera retiré du fichier à envoyer' : 'Décision requise',
+        stateColor: v ? 'var(--ok)' : 'var(--crit)' };
+    });
+    const pending = sheetDefs.filter(([k]) => !s.hidden[k]).length;
+
+    const pw = s.pw || '';
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (pw.length >= 12) score++;
+    if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
+    if (pw.length < 8) score = Math.min(score, 1);
+    const sLabels = ['Trop court', 'Faible', 'Moyenne', 'Bonne', 'Très bonne'];
+    const sColor = score <= 1 ? 'var(--crit)' : score === 2 ? 'var(--warn)' : 'var(--ok)';
+    const bars = [0, 1, 2, 3].map(i => ({ style: 'height: 6px; border-radius: 3px; background: ' + (pw && i < Math.max(score, 1) ? sColor : 'var(--line)') + ';' }));
+    const pwValid = pw.length >= 8 && pw === s.pw2;
+    const tableBlocked = s.protect ? (s.useDefault ? false : !pwValid) : false;
+
+    const badge = (state) => 'display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 700; ' +
+      (state === 'done' ? 'background: var(--sauge); color: #FFFFFF;' : state === 'cur' ? 'background: var(--marine); color: var(--on-marine);' : 'border: 1.5px solid var(--line2); color: var(--muted);');
+    const reidRows = [
+      ['Le salarié [NOM_0001] a perçu une prime exceptionnelle en mars.', 'Le salarié Jean Exemple a perçu une prime exceptionnelle en mars.', false],
+      ['Les cotisations de [ENT_0001] sont à régulariser sur [IBAN_0001].', 'Les cotisations de SARL Démo sont à régulariser sur FR76 0000 0000 0000 0000 0000 000.', false],
+      ['Contacter nom_0002 (code réécrit en minuscules par l’IA).', 'Contacter Claire Fictive (code réécrit en minuscules par l’IA).', false],
+      ['Vérifier le dossier de [NOM_0099].', 'Vérifier le dossier de [NOM_0099] (code inconnu, laissé tel quel).', true]
+    ].map(r => ({ a: r[0], b: r[1], style: r[2] ? 'background: var(--warn-bg); color: var(--warn);' : '' }));
+
+    return {
+      themeClass: dark ? 'sombre' : '',
+      themes,
+      showDefaultPw: s.protect && s.useDefault, showPwFields: s.protect && !s.useDefault,
+      useOtherPw: () => this.setState({ useDefault: false }), useDefaultPw: () => this.setState({ useDefault: true }),
+      unlockDefault: () => this.setState({ unlocked: true, rErr: false }),
+      expanded: !s.collapsed,
+      asideStyle: 'flex: ' + (s.collapsed ? '0 0 76px' : '1 1 248px') + '; max-width: ' + (s.collapsed ? '76px' : '300px') + '; box-sizing: border-box; padding: 18px 12px; display: flex; flex-direction: column; gap: 18px; background: var(--surface); border-right: 1px solid var(--line);',
+      railLabel: s.collapsed ? 'Déplier le menu' : 'Réduire le menu',
+      railIcon: s.collapsed ? 'M9 6l6 6-6 6' : 'M15 6l-6 6 6 6',
+      toggleRail: () => this.setState({ collapsed: !s.collapsed }),
+      groups,
+      resetAsk: s.resetAsk,
+      askReset: () => this.setState({ resetAsk: true }),
+      cancelReset: () => this.setState({ resetAsk: false }),
+      doReset: () => { if (this.timer) { clearInterval(this.timer); this.timer = null; } this.setState(Object.assign(this.initial(), { accepted: s.accepted, collapsed: s.collapsed, theme: s.theme })); },
+      title: titles[s.screen],
+      fileLine: hasFile ? 'Paie_Demo_2025.xlsx · Excel · 3 onglets' : s.screen === 'reid' ? 'Retour d’une analyse' : 'Aucun fichier chargé',
+      showStepper: stepIdx !== undefined,
+      steps,
+      isAccueil: s.screen === 'accueil', isAvert: s.screen === 'avert', isAnalyse: s.screen === 'analyse', isVerif: s.screen === 'verif',
+      isOnglets: s.screen === 'onglets', isExport: s.screen === 'export', isReid: s.screen === 'reid',
+      formats: ['FEC .txt .csv', 'Excel .xlsx .xls', 'Word .docx', 'PowerPoint .pptx', 'PDF', 'Images .jpg .png'],
+      startFile: () => s.accepted ? this.startAnalyse() : this.go('avert'),
+      goAccueil: () => this.go('accueil'), goVerif: () => this.go('verif'), goOnglets: () => this.go('onglets'),
+      goExport: () => this.go('export'), goReid: () => this.go('reid'),
+      accepted: s.accepted, notAccepted: !s.accepted,
+      toggleAccept: () => this.setState({ accepted: !s.accepted }),
+      startAnalyse: () => this.startAnalyse(),
+      anSteps, anDone: s.an >= 4, anStepNum: Math.min(s.an + 1, 4),
+      barStyle: 'height: 100%; width: ' + Math.round(Math.min(s.an, 4) / 4 * 100) + '%; background: var(--sauge); transition: width .4s;',
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      filters, cats, maskedCount: data.length - visibleCount + Object.values(s.sugg).filter(Boolean).length, visibleCount,
+      suggs,
+      sheets,
+      renamePending: !s.rename, renameDone: !!s.rename,
+      renameText: s.rename === 'done' ? '✓ L’onglet sera renommé « Onglet 1 »' : '✓ Nom conservé : vous l’avez vérifié',
+      doRename: () => this.setState({ rename: 'done' }), keepName: () => this.setState({ rename: 'kept' }),
+      exportBlocked: pending > 0,
+      blockText: pending > 0 ? 'Export bloqué : ' + pending + ' onglet(s) masqué(s) sans décision.' : 'Toutes les décisions sont prises. Vous pouvez exporter.',
+      blockColor: pending > 0 ? 'var(--crit)' : 'var(--ok)',
+      residualPlace: s.sugg.ville ? 'Lieu « Villeneuve-sur-Démo » : masqué' : '1 lieu resté visible : « Villeneuve-sur-Démo » (×3)',
+      protect: s.protect, noProtect: !s.protect,
+      toggleProtect: () => this.setState({ protect: !s.protect }),
+      pw: s.pw, pw2: s.pw2,
+      onPw: (e) => this.setState({ pw: e.target.value }), onPw2: (e) => this.setState({ pw2: e.target.value }),
+      bars, strength: pw ? sLabels[score] : '—',
+      pwMismatch: !!s.pw2 && s.pw2 !== s.pw,
+      tableBlocked,
+      tableBtn: s.protect ? 'Télécharger la table protégée' : 'Télécharger la table (en clair)',
+      fileDone: s.fileDone, tableDone: s.tableDone,
+      askFile: () => this.setState({ confirm: 'file' }), askTable: () => this.setState({ confirm: 'table' }),
+      confirming: !!s.confirm,
+      confirmName: s.confirm === 'file' ? 'Paie_Demo_2025_pseudonymise.xlsx' : s.protect ? 'Paie_Demo_2025_TABLE_PROTEGEE.json' : 'Paie_Demo_2025_TABLE.xlsx',
+      confirmYes: () => this.setState(s.confirm === 'file' ? { fileDone: true, confirm: null } : { tableDone: true, confirm: null }),
+      confirmNo: () => this.setState({ confirm: null }),
+      noTable: !s.table, hasTable: s.table, locked: s.table && !s.unlocked, unlocked: s.unlocked, notUnlocked: !s.unlocked,
+      pickTable: () => this.setState({ table: true }),
+      rpw: s.rpw, onRpw: (e) => this.setState({ rpw: e.target.value, rErr: false }), rErr: s.rErr,
+      unlock: () => (s.rpw || '').length >= 8 ? this.setState({ unlocked: true, rErr: false }) : this.setState({ rErr: true }),
+      pasteText: () => this.setState({ result: true }),
+      noResult: !s.result, hasResult: s.result,
+      dlReid: () => this.setState({ dlReid: true }), dlReidDone: s.dlReid,
+      r1Badge: badge(s.unlocked ? 'done' : 'cur'), r2Badge: badge(s.result ? 'done' : s.unlocked ? 'cur' : 'todo'), r3Badge: badge(s.result ? 'cur' : 'todo'),
+      reidRows
+    };
+  }
+}
+</script>
+</body>
+</html>

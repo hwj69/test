@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Alertes et contrôles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#313C5B}a:hover{color:#558787}
+button:focus-visible{outline:3px solid #558787;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100%; box-sizing: border-box; padding: 40px 48px 56px; background: #FFFFFF; color: #313C5B; font-family: Raleway, Arial, sans-serif; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 26px">
+  <div style="border-bottom: 2px solid #C4C910; padding-bottom: 14px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #56607E">Écran 07</span>
+    <h1 style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 28px">Alertes et contrôles avant export</h1>
+    <p style="margin: 6px 0 0; color: #56607E; max-width: 80ch">Trois niveaux : <strong style="color: #A12A2A">bloquant</strong> (l'export attend une décision), <strong style="color: #7E5200">à vérifier</strong> (visible, non bloquant), <strong>info</strong>. Chaque niveau a sa couleur, son icône et son libellé.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+      <section role="alert" aria-labelledby="a1" style="border: 2px solid #A12A2A; border-radius: 10px; overflow: hidden">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #F9E2E2; color: #A12A2A">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>
+          <div><div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">Bloquant · Excel</div><h2 id="a1" style="margin: 0; font-size: 17px">2 onglets masqués contiennent des données</h2></div>
+        </div>
+        <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px; border: 1px solid #DCE6F2; border-radius: 8px">
+            <div style="flex: 1 1 200px"><strong>« Archives 2019 »</strong> <span style="color: #56607E">· masqué · 214 cellules</span></div>
+            <button type="button" aria-pressed="true" style="min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid #2F385B; background: #2F385B; color: #FFFFFF; font-weight: 600; font-family: inherit">Traiter aussi</button>
+            <button type="button" aria-pressed="false" style="min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid #C5D2E4; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Exclure du fichier</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px; border: 1px solid #A12A2A; border-radius: 8px">
+            <div style="flex: 1 1 200px"><strong>« Ancien barème »</strong> <span style="color: #56607E">· très masqué · 36 cellules</span><div style="font-size: 13px; font-weight: 600; color: #A12A2A">Décision requise</div></div>
+            <button type="button" aria-pressed="false" style="min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid #C5D2E4; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Traiter aussi</button>
+            <button type="button" aria-pressed="false" style="min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid #C5D2E4; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Exclure du fichier</button>
+          </div>
+          <div style="font-size: 13px; font-weight: 600; color: #A12A2A">Export bloqué : 1 onglet sans décision.</div>
+        </div>
+      </section>
+
+      <section aria-labelledby="a2" style="border: 1px solid #7E5200; border-radius: 10px; overflow: hidden">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #FBEFD5; color: #7E5200">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+          <div><div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">À vérifier · Excel</div><h2 id="a2" style="margin: 0; font-size: 17px">Un nom d'onglet contient un nom de personne</h2></div>
+        </div>
+        <div style="padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center">
+          <div style="flex: 1 1 260px">« Salariés <strong>Exemple</strong> » → proposé : « Onglet 1 ». Le nom est aussi retiré des propriétés du fichier.</div>
+          <button type="button" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-family: inherit">Renommer</button>
+          <button type="button" style="min-height: 40px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 6px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Garder le nom</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="a3" style="border: 1px solid #7E5200; border-radius: 10px; overflow: hidden">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #FBEFD5; color: #7E5200">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+          <div><div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">À vérifier · PDF</div><h2 id="a3" style="margin: 0; font-size: 17px">1 identifiant coupé sur deux lignes a été reconstitué</h2></div>
+        </div>
+        <div style="padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center">
+          <div style="flex: 1 1 260px">IBAN, page 1, lignes 3 et 4. Les deux morceaux portent un bandeau. Vérifiez-les dans la relecture.</div>
+          <a href="Relecture.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 6px; text-decoration: none; font-weight: 600">Voir dans la relecture</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="a4" style="border: 1px solid #DCE6F2; border-radius: 10px; overflow: hidden">
+        <div style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; background: #DCE6F2">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+          <div><div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase">Info · FEC</div><h2 id="a4" style="margin: 0; font-size: 17px">Codes auxiliaires entièrement remplacés</h2></div>
+        </div>
+        <div style="padding: 14px 16px; font-size: 14px">« CEXEMPLE » devient « CLT_AUX_0001 » : aucune lettre du code d'origine n'est conservée.</div>
+      </section>
+    </div>
+
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section aria-labelledby="a5" style="border: 1px solid #7E5200; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7E5200">Risque résiduel · non bloquant</div>
+        <h2 id="a5" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 22px">Modéré</h2>
+        <div role="meter" aria-label="Risque résiduel" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" aria-valuetext="Modéré" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+          <div style="height: 10px; border-radius: 5px; background: #7E5200"></div><div style="height: 10px; border-radius: 5px; background: #7E5200"></div><div style="height: 10px; border-radius: 5px; background: #DCE6F2"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #56607E"><span>Faible</span><span>Modéré</span><span>Élevé</span></div>
+        <p style="margin: 0; font-size: 14px">Ce qui reste visible peut, recoupé, permettre de retrouver quelqu'un :</p>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+          <li style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 6px; background: #F4F7FB"><span>Dates d'entrée dans l'entreprise</span><strong>3</strong></li>
+          <li style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 6px; background: #F4F7FB"><span>Montant atypique (12 480,00 €)</span><strong>1</strong></li>
+          <li style="display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 6px; background: #F4F7FB"><span>Lieu : Villeneuve-sur-Démo</span><strong>3</strong></li>
+        </ul>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 6px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Revoir ces éléments</button>
+      </section>
+
+      <section aria-labelledby="a6" style="border: 1px solid #DCE6F2; border-radius: 10px; overflow: hidden">
+        <div style="padding: 14px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+          <h2 id="a6" style="margin: 0; font-size: 17px">Contrôle des soldes du FEC</h2>
+          <span style="font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #F9E2E2; color: #A12A2A">1 écart</span>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="border-collapse: collapse; width: 100%; min-width: 420px; font-size: 14px; font-variant-numeric: tabular-nums">
+            <thead><tr>
+              <th scope="col" style="text-align: left; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Compte</th>
+              <th scope="col" style="text-align: right; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Original</th>
+              <th scope="col" style="text-align: right; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Pseudonymisé</th>
+              <th scope="col" style="text-align: left; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Statut</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding: 9px 12px">411000</td><td style="padding: 9px 12px; text-align: right">12 400,00</td><td style="padding: 9px 12px; text-align: right">12 400,00</td><td style="padding: 9px 12px; color: #256B47; font-weight: 700">✓ OK</td></tr>
+              <tr style="background: #F4F7FB"><td style="padding: 9px 12px">401000</td><td style="padding: 9px 12px; text-align: right">-3 250,00</td><td style="padding: 9px 12px; text-align: right">-3 250,00</td><td style="padding: 9px 12px; color: #256B47; font-weight: 700">✓ OK</td></tr>
+              <tr><td style="padding: 9px 12px">512000</td><td style="padding: 9px 12px; text-align: right">8 910,40</td><td style="padding: 9px 12px; text-align: right">8 910,40</td><td style="padding: 9px 12px; color: #256B47; font-weight: 700">✓ OK</td></tr>
+              <tr style="background: #F9E2E2; color: #A12A2A"><td style="padding: 9px 12px; font-weight: 700">421000</td><td style="padding: 9px 12px; text-align: right">-2 100,00</td><td style="padding: 9px 12px; text-align: right">-2 010,00</td><td style="padding: 9px 12px; font-weight: 700">✕ Écart 90,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding: 12px 16px; font-size: 13px; color: #56607E">Un écart signale une ligne mal lue : l'export est bloqué jusqu'à correction ou validation explicite.</div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

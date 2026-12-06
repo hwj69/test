@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paramètres</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#313C5B}a:hover{color:#558787}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #558787;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100%; box-sizing: border-box; padding: 40px 48px 56px; background: #FFFFFF; color: #313C5B; font-family: Raleway, Arial, sans-serif; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 26px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 2px solid #C4C910; padding-bottom: 14px">
+    <div>
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #56607E">Écran 10</span>
+      <h1 style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 28px">Paramètres de détection</h1>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Importer des règles (.json)</button>
+      <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Exporter les règles</button>
+      <a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; text-decoration: none">Retour au prototype</a>
+    </div>
+  </div>
+
+  <div role="status" style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 16px; border-radius: 8px; background: #E2F1E8; color: #256B47">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"></path></svg>
+    <strong>Réglages enregistrés automatiquement sur ce poste</strong>
+    <span style="color: #313C5B; font-size: 14px">Dernier enregistrement : aujourd'hui à 09:12 · Ils s'appliquent à chaque nouveau fichier.</span>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <section aria-labelledby="p0" style="flex: 1 1 300px; min-width: 0; border: 1px solid #DCE6F2; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="p0" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Apparence</h2>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend style="font-weight: 600; margin-bottom: 6px">Thème</legend>
+        <label style="display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 0 12px; border: 1px solid #DCE6F2; border-radius: 8px"><input type="radio" name="theme" style="width: 20px; height: 20px; accent-color: #558787"><span style="width: 28px; height: 20px; border-radius: 4px; background: #FFFFFF; border: 1px solid #C5D2E4"></span>Clair</label>
+        <label style="display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 0 12px; border: 1px solid #DCE6F2; border-radius: 8px"><input type="radio" name="theme" style="width: 20px; height: 20px; accent-color: #558787"><span style="width: 28px; height: 20px; border-radius: 4px; background: #1C2238; border: 1px solid #323C61"></span>Sombre</label>
+        <label style="display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 0 12px; border: 2px solid #558787; border-radius: 8px"><input type="radio" name="theme" checked style="width: 20px; height: 20px; accent-color: #558787"><span style="width: 28px; height: 20px; border-radius: 4px; background: #FFFFFF; border: 1px solid #C5D2E4; box-shadow: inset -14px 0 0 #1C2238"></span><span>Système <span style="font-size: 13px; color: #56607E">· suit le réglage de Windows</span></span></label>
+      </fieldset>
+      <div style="font-size: 13px; color: #56607E">Aussi accessible dans l'en-tête de chaque écran.</div>
+    </section>
+
+    <section aria-labelledby="pw" style="flex: 999 1 560px; min-width: 0; border: 1px solid #DCE6F2; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="pw" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Mot de passe par défaut des tables</h2>
+      <p style="margin: 0; font-size: 14px; color: #56607E">Appliqué à chaque table exportée et proposé pour ouvrir une table au retour. Vous pouvez en choisir un autre pour un fichier précis.</p>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+        <legend style="font-weight: 600; margin-bottom: 6px">Mémorisation</legend>
+        <label style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid #DCE6F2; border-radius: 8px"><input type="radio" name="mem" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #558787"><span><strong>Ne pas mémoriser</strong><br><span style="font-size: 13px; color: #56607E">Saisi à chaque export. Le plus sûr.</span></span></label>
+        <label style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 2px solid #558787; border-radius: 8px"><input type="radio" name="mem" checked style="width: 20px; height: 20px; margin-top: 2px; accent-color: #558787"><span><strong>Jusqu'à la fermeture de l'onglet</strong> <span style="font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #DCE6F2">Recommandé</span><br><span style="font-size: 13px; color: #56607E">Saisi une fois par journée de travail, effacé à la fermeture.</span></span></label>
+        <label style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid #DCE6F2; border-radius: 8px"><input type="radio" name="mem" style="width: 20px; height: 20px; margin-top: 2px; accent-color: #558787"><span><strong>Sur ce poste, durablement</strong><br><span style="font-size: 13px; color: #56607E">Pratique, mais toute personne qui utilise votre session pourra ouvrir vos tables. Jamais sur un poste partagé.</span></span></label>
+      </fieldset>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+          <label for="pw1" style="font-size: 14px; font-weight: 600">Mot de passe par défaut</label>
+          <input id="pw1" type="password" value="Exemple-Defaut-2026" readonly autocomplete="new-password" style="min-height: 44px; padding: 0 12px; border: 1px solid #C5D2E4; border-radius: 8px; font-size: 15px; color: #313C5B">
+          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 4px"><div style="height: 6px; border-radius: 3px; background: #256B47"></div><div style="height: 6px; border-radius: 3px; background: #256B47"></div><div style="height: 6px; border-radius: 3px; background: #256B47"></div><div style="height: 6px; border-radius: 3px; background: #256B47"></div></div>
+          <div style="font-size: 13px; color: #56607E">Robustesse : <strong style="color: #313C5B">Très bonne</strong> · 12 caractères minimum pour un mot de passe par défaut</div>
+        </div>
+        <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px">
+          <label for="pw2" style="font-size: 14px; font-weight: 600">Confirmation</label>
+          <input id="pw2" type="password" value="Exemple-Defaut-2026" readonly autocomplete="new-password" style="min-height: 44px; padding: 0 12px; border: 1px solid #C5D2E4; border-radius: 8px; font-size: 15px; color: #313C5B">
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-family: inherit">Enregistrer</button>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Oublier le mot de passe mémorisé</button>
+      </div>
+      <div role="note" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #FBEFD5; color: #7E5200; font-size: 14px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex: 0 0 18px; margin-top: 2px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+        <span>Un même mot de passe protège toutes vos tables : s'il circule, toutes sont exposées. Changez-le régulièrement. Les tables déjà exportées gardent le mot de passe avec lequel elles ont été créées.</span>
+      </div>
+      <div style="font-size: 13px; color: #56607E">Le gestionnaire de mots de passe de votre navigateur peut aussi le retenir à votre place.</div>
+    </section>
+
+    <section aria-labelledby="rg" style="flex: 1 1 100%; min-width: 0; border: 1px solid #DCE6F2; border-radius: 10px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start">
+      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px">
+        <h2 id="rg" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Mes réglages sur ce poste</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; font-size: 14px">
+          <span>✓ Thème</span><span>✓ Catégories à détecter</span><span>✓ Modèles de codes</span><span>✓ Règles personnalisées</span><span>✓ Mot de passe (selon votre choix)</span><span>✓ Avertissement déjà lu</span>
+        </div>
+        <div style="font-size: 14px; font-weight: 600">Jamais enregistrés : vos fichiers, les résultats, les tables de correspondance.</div>
+      </div>
+      <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+        <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Exporter mes réglages (.json, sans mot de passe)</button>
+        <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Importer des réglages</button>
+        <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #A12A2A; border-radius: 8px; background: #FFFFFF; color: #A12A2A; font-weight: 600; font-family: inherit">Réinitialiser mes réglages</button>
+        <div style="font-size: 13px; color: #56607E">Le fichier exporté permet de retrouver vos réglages sur un autre poste ou de partager les règles de l'équipe.</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="p1" style="flex: 1 1 380px; min-width: 0; border: 1px solid #DCE6F2; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="p1" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Catégories à détecter</h2>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+        <legend style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E; margin-bottom: 6px">Personnes et tiers</legend>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Noms et prénoms</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Entreprises</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Clients et fournisseurs (FEC)</label>
+      </fieldset>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+        <legend style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E; margin-bottom: 6px">Coordonnées</legend>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">E-mails et téléphones</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Adresses postales</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Codes postaux et villes associés à une adresse</label>
+      </fieldset>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+        <legend style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E; margin-bottom: 6px">Identifiants</legend>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">IBAN</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">N° de sécurité sociale (y compris clé invalide, en suggestion)</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">SIREN, SIRET, n° de TVA</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Dates de naissance</label>
+        <label style="display: flex; gap: 10px; align-items: center; min-height: 40px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #558787">Immatriculations</label>
+      </fieldset>
+    </section>
+
+    <section aria-labelledby="p2" style="flex: 1 1 380px; min-width: 0; border: 1px solid #DCE6F2; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <h2 id="p2" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Modèles de codes</h2>
+      <p style="margin: 0; font-size: 14px; color: #56607E">{N} est remplacé par un numéro. Les codes doivent rester reconnaissables dans l'analyse reçue.</p>
+      <div style="overflow-x: auto; border: 1px solid #DCE6F2; border-radius: 8px">
+        <table style="border-collapse: collapse; width: 100%; min-width: 360px; font-size: 14px">
+          <thead><tr>
+            <th scope="col" style="text-align: left; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Catégorie</th>
+            <th scope="col" style="text-align: left; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Modèle</th>
+            <th scope="col" style="text-align: left; padding: 9px 12px; background: #2F385B; color: #FFFFFF; border-bottom: 2px solid #558787">Exemple</th>
+          </tr></thead>
+          <tbody>
+            <tr><td style="padding: 8px 12px">Personne</td><td style="padding: 6px 12px"><label for="m1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Modèle personne</label><input id="m1" value="[NOM_{N:0000}]" style="width: 150px; min-height: 36px; padding: 0 8px; border: 1px solid #C5D2E4; border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; color: #313C5B"></td><td style="padding: 8px 12px; font-family: ui-monospace, Menlo, Consolas, monospace">[NOM_0001]</td></tr>
+            <tr style="background: #F4F7FB"><td style="padding: 8px 12px">Client (FEC)</td><td style="padding: 6px 12px"><label for="m2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Modèle client</label><input id="m2" value="CLT_AUX_{N:0000}" style="width: 150px; min-height: 36px; padding: 0 8px; border: 1px solid #C5D2E4; border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; color: #313C5B"></td><td style="padding: 8px 12px; font-family: ui-monospace, Menlo, Consolas, monospace">CLT_AUX_0001</td></tr>
+            <tr><td style="padding: 8px 12px">Fournisseur (FEC)</td><td style="padding: 6px 12px"><label for="m3" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Modèle fournisseur</label><input id="m3" value="FRS_AUX_{N:0000}" style="width: 150px; min-height: 36px; padding: 0 8px; border: 1px solid #C5D2E4; border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; color: #313C5B"></td><td style="padding: 8px 12px; font-family: ui-monospace, Menlo, Consolas, monospace">FRS_AUX_0001</td></tr>
+            <tr style="background: #F4F7FB"><td style="padding: 8px 12px">IBAN</td><td style="padding: 6px 12px"><label for="m4" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Modèle IBAN</label><input id="m4" value="[IBAN_{N:0000}]" style="width: 150px; min-height: 36px; padding: 0 8px; border: 1px solid #C5D2E4; border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; color: #313C5B"></td><td style="padding: 8px 12px; font-family: ui-monospace, Menlo, Consolas, monospace">[IBAN_0001]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <label style="display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" checked style="width: 20px; height: 20px; margin-top: 2px; accent-color: #558787"><span>Ré-identification insensible aux majuscules (<code>nom_0001</code> = <code>[NOM_0001]</code>)</span></label>
+    </section>
+
+    <section aria-labelledby="p3" style="flex: 1 1 100%; min-width: 0; border: 1px solid #DCE6F2; border-radius: 10px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <h2 id="p3" style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Règles personnalisées</h2>
+        <label for="p-words" style="font-weight: 600; font-size: 14px">Toujours masquer (un mot ou une expression par ligne)</label>
+        <textarea id="p-words" rows="5" style="padding: 10px; border: 1px solid #C5D2E4; border-radius: 8px; font-family: inherit; font-size: 14px; color: #313C5B; resize: vertical">Projet Démo
+Résidence Exemple
+Code dossier DEMO-</textarea>
+        <label for="p-allow" style="font-weight: 600; font-size: 14px">Ne jamais masquer</label>
+        <textarea id="p-allow" rows="3" style="padding: 10px; border: 1px solid #C5D2E4; border-radius: 8px; font-family: inherit; font-size: 14px; color: #313C5B; resize: vertical">Talenz Ares
+Banque de France</textarea>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px"><h3 style="margin: 0; font-size: 16px">Expressions régulières</h3><span style="font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #DCE6F2">Utilisateurs avancés</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; border: 1px solid #DCE6F2; border-radius: 8px">
+            <code style="flex: 1 1 200px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px">DOS-[0-9]{6}</code><span style="font-size: 13px; color: #56607E">→ [DOSSIER_{N}] · 12 correspondances</span>
+            <button type="button" aria-label="Supprimer la règle DOS" style="width: 40px; height: 40px; border: 1px solid #C5D2E4; border-radius: 6px; background: #FFFFFF; color: #313C5B">×</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; border: 1px solid #A12A2A; border-radius: 8px">
+            <code style="flex: 1 1 200px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px">[A-Z</code><span role="alert" style="font-size: 13px; font-weight: 600; color: #A12A2A">Expression invalide : crochet non fermé.</span>
+          </div>
+        </div>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Ajouter une expression</button>
+        <div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #DCE6F2; font-size: 14px">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex: 0 0 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+          <span>Les règles restent dans ce navigateur. Exportez-les pour les partager avec votre équipe.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

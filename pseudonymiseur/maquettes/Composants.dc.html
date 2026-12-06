@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Composants</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#313C5B}a:hover{color:#558787}
+button:focus-visible,input:focus-visible{outline:3px solid #558787;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1180px; box-sizing: border-box; padding: 56px 64px; background: #FFFFFF; color: #313C5B; font-family: Raleway, Arial, sans-serif; font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-direction: column; gap: 6px; border-bottom: 2px solid #C4C910; padding-bottom: 16px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #56607E">Bibliothèque</span>
+    <h1 style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 34px">Composants <span style="color: #558787">du pseudonymiseur</span></h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px">
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Couleurs</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 6px; background: #2F385B"></div><span style="font-size: 12px">Marine #2F385B</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 6px; background: #313C5B"></div><span style="font-size: 12px">Texte #313C5B</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 6px; background: #558787"></div><span style="font-size: 12px">Sauge #558787</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 6px; background: #C4C910"></div><span style="font-size: 12px">Vert Talenz (filets)</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 6px; background: #DCE6F2"></div><span style="font-size: 12px">Fond clair #DCE6F2</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="height: 48px; border-radius: 6px; background: #F4F7FB; border: 1px solid #DCE6F2"></div><span style="font-size: 12px">Surface #F4F7FB</span></div>
+      </div>
+      <div style="font-size: 13px; color: #56607E">Statuts uniquement : succès #256B47, alerte #7E5200, critique #A12A2A, toujours avec un libellé ou une icône.</div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Boutons</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <button type="button" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer">Principal</button>
+        <button type="button" style="min-height: 48px; padding: 0 18px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-size: 15px; font-family: inherit; cursor: pointer">Secondaire</button>
+        <button type="button" disabled style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-size: 15px; font-family: inherit; opacity: .45">Bloqué</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #A12A2A; color: #FFFFFF; font-weight: 700; font-family: inherit; cursor: pointer">Effacer</button>
+        <button type="button" aria-label="Changer le code" style="width: 44px; height: 44px; border: 1px solid #C5D2E4; border-radius: 6px; background: #FFFFFF; color: #313C5B; display: grid; place-items: center; cursor: pointer">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>
+        </button>
+        <button type="button" aria-pressed="true" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #2F385B; background: #2F385B; color: #FFFFFF; font-weight: 600; font-family: inherit">Filtre actif</button>
+        <button type="button" aria-pressed="false" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #C5D2E4; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Filtre</button>
+      </div>
+      <div style="font-size: 13px; color: #56607E">Cibles tactiles de 44 px minimum. Focus clavier : contour sauge de 3 px.</div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Puces de statut</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: #E2F1E8; color: #256B47"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"></path></svg>OK</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: #FBEFD5; color: #7E5200"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 3l10 18H2z"></path></svg>À vérifier</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: #F9E2E2; color: #A12A2A"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>Bloquant</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; background: #DCE6F2; color: #313C5B">Info</span>
+        <span style="display: inline-flex; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #DCE6F2; color: #313C5B">Pseudonymisation</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #EEF2F8; color: #313C5B">[NOM_0001]</code>
+        <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #EEF2F8; color: #313C5B">CLT_AUX_0003</code>
+        <code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #FBEFD5; color: #7E5200; text-decoration: line-through">[TEL_0001]</code>
+      </div>
+      <div style="font-size: 13px; color: #56607E">Code barré = information laissée visible par l'utilisateur.</div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Carte d'élément détecté</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 14px; border-radius: 8px; border: 1px solid #DCE6F2; background: #FFFFFF">
+        <div style="flex: 1 1 200px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="font-weight: 600">Jean Exemple</span><span aria-hidden="true" style="color: #56607E">→</span><code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #EEF2F8">[NOM_0001]</code></div>
+          <div style="font-size: 13px; color: #56607E">Personne · 6 occurrences · masqué</div>
+        </div>
+        <button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #C5D2E4; border-radius: 6px; background: transparent; color: #313C5B; font-weight: 600; font-family: inherit">Laisser visible</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 14px; border-radius: 8px; border: 1px dashed #7E5200; background: #FFFFFF">
+        <div style="flex: 1 1 200px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center"><span style="font-weight: 600">06 00 00 00 01</span><span aria-hidden="true" style="color: #56607E">→</span><code style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #FBEFD5; color: #7E5200; text-decoration: line-through">[TEL_0001]</code></div>
+          <div style="font-size: 13px; color: #56607E">Téléphone · 1 occurrence · laissé visible</div>
+        </div>
+        <button type="button" style="min-height: 44px; padding: 0 12px; border: 1px solid #C5D2E4; border-radius: 6px; background: transparent; color: #313C5B; font-weight: 600; font-family: inherit">Masquer de nouveau</button>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Alertes</h2>
+      <div role="note" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #DCE6F2; color: #313C5B; font-size: 14px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex: 0 0 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+        <span><strong>Info.</strong> Auteur et propriétés du fichier effacés.</span>
+      </div>
+      <div role="note" style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #FBEFD5; color: #7E5200; font-size: 14px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex: 0 0 18px; margin-top: 2px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+        <span><strong>À vérifier.</strong> Un nom d'onglet contient un nom de personne.</span>
+      </div>
+      <div role="alert" style="border: 2px solid #A12A2A; border-radius: 8px; overflow: hidden; font-size: 14px">
+        <div style="display: flex; gap: 10px; align-items: center; padding: 10px 14px; background: #F9E2E2; color: #A12A2A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg><strong>Bloquant · 2 onglets masqués</strong></div>
+        <div style="padding: 10px 14px; background: #FFFFFF">L'export reste bloqué tant qu'une décision n'est pas prise pour chacun.</div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Champ mot de passe</h2>
+      <label for="cp-pw" style="font-size: 14px; font-weight: 600">Mot de passe</label>
+      <input id="cp-pw" type="password" value="Exemple-2026" readonly style="min-height: 44px; padding: 0 12px; border: 1px solid #C5D2E4; border-radius: 8px; font-size: 15px; color: #313C5B; background: #FFFFFF">
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+        <div style="height: 6px; border-radius: 3px; background: #256B47"></div><div style="height: 6px; border-radius: 3px; background: #256B47"></div><div style="height: 6px; border-radius: 3px; background: #256B47"></div><div style="height: 6px; border-radius: 3px; background: #DCE6F2"></div>
+      </div>
+      <div style="font-size: 13px; color: #56607E">Robustesse : <strong style="color: #313C5B">Bonne</strong> · 8 caractères minimum</div>
+      <div role="alert" style="font-size: 13px; font-weight: 600; color: #A12A2A">Les deux mots de passe ne sont pas identiques.</div>
+    </section>
+
+    <section style="grid-column: span 2; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Zone de dépôt</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="border: 2px dashed #C5D2E4; border-radius: 12px; background: #F4F7FB; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#558787" stroke-width="1.6" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+          <strong>Au repos</strong>
+          <span style="font-size: 13px; color: #56607E">Glissez un fichier ou choisissez-le</span>
+        </div>
+        <div style="border: 2px solid #558787; border-radius: 12px; background: #DCE6F2; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2F385B" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v12M7 11l5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+          <strong>Survol avec un fichier</strong>
+          <span style="font-size: 13px">Relâchez pour l'analyser sur votre poste</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Typographie</h2>
+      <div style="font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 28px; line-height: 1.2">Titre de page</div>
+      <div style="font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 20px">Titre de section</div>
+      <div style="font-size: 15px">Texte courant en Raleway, 15 px, interligne 1,5.</div>
+      <div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Surtitre</div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>États et cas limites</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#313C5B}a:hover{color:#558787}
+button:focus-visible,input:focus-visible{outline:3px solid #558787;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100%; box-sizing: border-box; padding: 40px 48px 56px; background: #FFFFFF; color: #313C5B; font-family: Raleway, Arial, sans-serif; font-size: 15px; line-height: 1.55; display: flex; flex-direction: column; gap: 26px">
+  <div style="border-bottom: 2px solid #C4C910; padding-bottom: 14px">
+    <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #56607E">Écran 11</span>
+    <h1 style="margin: 0; font-family: 'Arial Rounded MT Bold', Arial, sans-serif; font-size: 28px">États vides, erreurs et cas limites</h1>
+    <p style="margin: 6px 0 0; color: #56607E">Chaque message dit ce qui s'est passé et ce que l'utilisateur peut faire.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px">
+
+    <section aria-labelledby="e1" style="border: 1px solid #DCE6F2; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">État vide</span>
+      <h2 id="e1" style="margin: 0; font-size: 18px">Aucun fichier chargé</h2>
+      <p style="margin: 0; color: #56607E">Déposez un fichier pour commencer. Rien n'est conservé d'une session à l'autre.</p>
+      <button type="button" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-family: inherit">Choisir un fichier</button>
+    </section>
+
+    <section role="alert" aria-labelledby="e2" style="border: 2px solid #7E5200; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #FBEFD5; color: #7E5200">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+        <h2 id="e2" style="margin: 0; font-size: 18px">Aucune information détectée</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">C'est inhabituel pour un document de ce type. Le texte est peut-être une image de mauvaise qualité, protégé, ou dans une langue non reconnue.</p>
+        <p style="margin: 0; font-weight: 600">Ne considérez pas ce fichier comme sûr : relisez-le entièrement avant tout envoi.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-family: inherit">Ouvrir la relecture</button>
+          <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Ajouter des informations à la main</button>
+        </div>
+      </div>
+    </section>
+
+    <section role="alert" aria-labelledby="e3" style="border: 2px solid #A12A2A; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #F9E2E2; color: #A12A2A">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+        <h2 id="e3" style="margin: 0; font-size: 18px">Format non pris en charge</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">« Archive_Demo.zip » n'est pas lisible ici. Formats acceptés : FEC (.txt, .csv), Excel, Word, PowerPoint, PDF, images.</p>
+        <p style="margin: 0; font-size: 14px; color: #56607E">Extrayez le fichier de l'archive, puis déposez-le.</p>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Choisir un autre fichier</button>
+      </div>
+    </section>
+
+    <section role="alert" aria-labelledby="e4" style="border: 2px solid #A12A2A; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #F9E2E2; color: #A12A2A">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+        <h2 id="e4" style="margin: 0; font-size: 18px">Fichier illisible</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">« Bilan_Demo.xlsx » semble endommagé ou protégé par un mot de passe.</p>
+        <p style="margin: 0; font-size: 14px; color: #56607E">Ouvrez-le dans Excel, retirez la protection, enregistrez une copie, puis déposez-la.</p>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Choisir un autre fichier</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="e5" style="border: 1px solid #7E5200; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #FBEFD5; color: #7E5200">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+        <h2 id="e5" style="margin: 0; font-size: 18px">Fichier volumineux</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">« FEC_Demo_2025.txt » · 186 Mo · environ 1,4 million de lignes. L'analyse peut prendre plusieurs minutes et ralentir le poste.</p>
+        <div aria-hidden="true" style="height: 6px; border-radius: 3px; background: #DCE6F2; overflow: hidden"><div style="width: 38%; height: 100%; background: #558787"></div></div>
+        <div style="font-size: 13px; color: #56607E">38 % · environ 3 min restantes · gardez l'onglet ouvert</div>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Arrêter l'analyse</button>
+      </div>
+    </section>
+
+    <section role="alert" aria-labelledby="e6" style="border: 2px solid #A12A2A; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #F9E2E2; color: #A12A2A">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        <h2 id="e6" style="margin: 0; font-size: 18px">Mot de passe incorrect</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">La table « Paie_Demo_2025_TABLE_PROTEGEE.json » ne s'ouvre pas avec ce mot de passe, ou elle a été modifiée.</p>
+        <label for="e-pw" style="font-size: 14px; font-weight: 600">Mot de passe de la table</label>
+        <input id="e-pw" type="password" value="xxxxxxxx" readonly aria-invalid="true" style="min-height: 44px; padding: 0 12px; border: 2px solid #A12A2A; border-radius: 8px; font-size: 15px; color: #313C5B">
+        <p style="margin: 0; font-size: 13px; color: #56607E">Un mot de passe perdu ne peut pas être récupéré : sans lui, les vrais noms ne peuvent pas être remis.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="e7" style="border: 1px solid #DCE6F2; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #DCE6F2">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+        <h2 id="e7" style="margin: 0; font-size: 18px">Téléchargement annulé</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">La table de correspondance n'a pas été enregistrée. Sans elle, le retour aux vrais noms sera impossible.</p>
+        <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-family: inherit">Télécharger la table</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="e8" style="border: 1px solid #7E5200; border-radius: 10px; overflow: hidden">
+      <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: #FBEFD5; color: #7E5200">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+        <h2 id="e8" style="margin: 0; font-size: 18px">Quitter sans la table ?</h2>
+      </div>
+      <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0">Le fichier à envoyer est téléchargé, mais pas la table. Si vous fermez l'onglet, elle sera perdue.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button type="button" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: #2F385B; color: #FFFFFF; font-weight: 700; font-family: inherit">Télécharger la table</button>
+          <button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Fermer quand même</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="e9" style="border: 1px solid #DCE6F2; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #56607E">Ré-identification</span>
+      <h2 id="e9" style="margin: 0; font-size: 18px">Aucun code reconnu dans l'analyse</h2>
+      <p style="margin: 0">Aucun code de cette table n'apparaît dans « Synthese_Demo.docx ». L'analyse vient peut-être d'un autre fichier.</p>
+      <button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 14px; border: 1px solid #C5D2E4; border-radius: 8px; background: #FFFFFF; color: #313C5B; font-weight: 600; font-family: inherit">Choisir une autre table</button>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
