@@ -2,17 +2,17 @@
 
 Source : documentation Claude Code, « Claude Projects », https://code.claude.com/docs/en/claude-projects.md (consultée le 06/12/2026, fonction en bêta : les libellés peuvent changer).
 
-## 0. Point bloquant à régler d'abord : la branche
+## 0. À régler d'abord : la branche (choix retenu : rester sur `hwj69/test`)
 
-Les fichiers de reprise sont sur la branche `ccr-1bce9a94-irz93n` de `hwj69/test`, **pas sur `main`**. Un fil (thread) du projet clone la branche par défaut (`main`) : sans action, il ne verra ni `pseudonymiseur/` ni `analyse-anonymiseur/`.
+Les fichiers de reprise sont sur la branche `ccr-1bce9a94-irz93n` de `hwj69/test`, **pas sur `main`**. Un nouveau fil part a priori de la branche par défaut (`main`). Ce comportement est déduit du fonctionnement des sessions cloud, sans confirmation dans la documentation des projets. Dans ce cas, le fil ne verrait ni `pseudonymiseur/` ni `analyse-anonymiseur/`.
 
 | Option | Comment | Avantages | Inconvénients |
 |---|---|---|---|
-| **A. Dépôt dédié (recommandé)** | Créer `pseudonymiseur-tac` (privé) sur GitHub, y copier `pseudonymiseur/` et `analyse-anonymiseur/` ; `CLAUDE.md` passe à la racine | Fils propres, `CLAUDE.md` chargé d'office, pas de mélange avec l'application Vue présente dans `hwj69/test` | Création du dépôt et installation de l'app GitHub Claude à faire par vous |
-| B. Fusionner la branche dans `main` | Demander à Claude une pull request, puis la fusionner | Rapide | `hwj69/test` reste un dépôt fourre-tout ; `CLAUDE.md` dans un sous-dossier, chargé seulement quand Claude y travaille |
-| C. Rester sur la branche | Les consignes du projet (§3) disent aux fils de récupérer la branche | Aucune action Git | Fragile : chaque fil doit penser à changer de branche |
+| **B. Fusionner la branche dans `main` (recommandé)** | Pull request de `ccr-1bce9a94-irz93n` vers `main`, relue puis fusionnée par vous | Chaque fil trouve tout, sans manipulation | Une fusion à faire une fois |
+| C. Rester sur la branche | Les consignes du projet (§3) disent aux fils de récupérer la branche | Aucune action Git | Fragile : un fil qui saute la consigne travaille sur `main` sans le dossier |
+| A. Dépôt dédié (facultatif, plus tard) | Nouveau dépôt avec `pseudonymiseur/` et `analyse-anonymiseur/` | Séparé de l'application Vue de `hwj69/test` | Pas nécessaire pour continuer |
 
-Les consignes du §3 fonctionnent avec les trois options.
+Les consignes du §3 fonctionnent dans les trois cas.
 
 ## 1. Prérequis
 
@@ -32,7 +32,7 @@ Deux chemins :
 |---|---|
 | Name | `Pseudonymiseur TAC` |
 | What do you want to work on? | `Développer un outil web de pseudonymisation de fichiers exécuté à 100 % dans le navigateur, qui corrige les limites L1 à L9 relevées sur l'Anonymiseur World of Numeric. Point de départ : pseudonymiseur/REPRISE.md.` |
-| Context → GitHub | Dépôt `pseudonymiseur-tac` (option A) ou `hwj69/test` (options B et C) |
+| Context → GitHub | Dépôt `hwj69/test` |
 | Context → fichiers | Rien d'autre : tout est dans le dépôt. **Aucun fichier client réel.** |
 | Project coordinator | Activé |
 
@@ -52,7 +52,7 @@ Projet : Pseudonymiseur TAC (cabinet Talenz Ares, pôle TAC).
 Outil web de pseudonymisation de fichiers (FEC, Excel, Word, PowerPoint, PDF, images), exécuté à 100 % dans le navigateur, avec table de correspondance chiffrée et ré-identification.
 
 Avant toute chose
-- Si le dossier pseudonymiseur/ est absent : git fetch origin ccr-1bce9a94-irz93n && git checkout ccr-1bce9a94-irz93n (option C uniquement).
+- Si le dossier pseudonymiseur/ est absent : git fetch origin ccr-1bce9a94-irz93n && git checkout ccr-1bce9a94-irz93n (utile tant que la branche n'est pas fusionnée dans main).
 - Lire pseudonymiseur/REPRISE.md (contexte, limites L1 à L9, spécifications, décisions en attente) et pseudonymiseur/CLAUDE.md.
 - Les maquettes de référence sont dans pseudonymiseur/maquettes/ ; Main.dc.html est le prototype du parcours complet.
 
