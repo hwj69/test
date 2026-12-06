@@ -42,7 +42,7 @@ Réglages ensuite (Settings du projet) :
 |---|---|---|
 | General | Icône | Cadenas ou bouclier |
 | General | Threads model / effort | Sonnet, effort moyen pour le développement courant. Opus, effort élevé pour l'architecture, la détection et le chiffrement (à changer au cas par cas) |
-| Memory | Project instructions | Texte du §3 (environ 3 000 caractères, limite 16 000) |
+| Memory | Project instructions | Texte du §3 (environ 2 500 caractères, limite 16 000) |
 | Environment | Repositories | Le dépôt choisi au §0 |
 
 ## 3. Project instructions (à coller dans Settings → Memory)
